@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Personal Color Lab — เช็คโทนผิว & เมคอัพ</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="stars"></div>
+</div>
+
+<header class="hero">
+<div class="wrap heroGrid">
+<div class="heroText">
+<div class="badgeTop">✨ Personal Color Lab</div>
+<h1>เช็คโทนผิว + แนะนำโทนแต่งหน้า</h1>
+<p class="sub">
+เลือกข้อมูลตามจริง + เครื่องประดับทอง/เงิน + ผม/ตา/ลิป แล้วกด “วิเคราะห์”
+(มีโหมดกล้องไว้ถ่ายรูปช่วยดูเฉดได้ด้วย)
+</p>
+
+<div class="miniTips">
+<div class="tipCard">
+<b>ทริค</b>
+<span>ดูสีผิวในแสงธรรมชาติ (ใกล้หน้าต่าง) จะตรงสุด</span>
+</div>
+<div class="tipCard">
+<b>ทริค</b>
+<span>หลีกเลี่ยงไฟเหลือง/ฟิลเตอร์ เพราะทำให้โทนเพี้ยน</span>
+</div>
+</div>
+</div>
+
+<div class="heroPanel">
+<div class="panelTop">
+<div class="panelTitle">โหมดกล้อง</div>
+<div class="panelHint">ใช้ได้เมื่อเปิดผ่าน localhost/https</div>
+</div>
+
+<video id="video" playsinline autoplay muted></video>
+
+<div class="panelActions">
+<button id="startCamBtn" class="btn ghost" type="button">เปิดกล้อง</button>
+<button id="captureBtn" class="btn primary" type="button" disabled>ถ่ายภาพ</button>
+<button id="stopCamBtn" class="btn ghost" type="button" disabled>ปิดกล้อง</button>
+</div>
+
+<canvas id="canvas" class="hide"></canvas>
+
+<div id="shotWrap" class="shotWrap hide">
+<div class="shotHead">
+<div class="shotTitle">รูปที่ถ่ายไว้</div>
+<button id="clearShotBtn" class="btn tiny ghost" type="button">ลบรูป</button>
+</div>
+<img id="shotImg" alt="ภาพที่ถ่ายไว้"/>
+<p class="panelHint small">ถ้ารูปมืด/เหลืองไป ถ่ายใหม่ใกล้หน้าต่าง</p>
+</div>
+</div>
+</div>
+</header>
+
+<main class="wrap mainGrid">
+
+<!-- LEFT: Reference image -->
+<section class="card">
+<div class="cardHeader">
+<h2>รูปอ้างอิงระดับสีผิว</h2>
+<span class="chip">Skin depth</span>
+</div>
+
+<p class="muted">
+ใช้รูปนี้ช่วยเลือก “ระดับสีผิว (Fair → Deep)” ให้ใกล้เคียงที่สุด
+</p>
+
+<div class="imgGrid">
+<figure class="imgBox">
+<img src="skin-tone-chart.jpg" alt="Skin tone chart">
+<figcaption>Skin tone chart (ระดับสีผิว)</figcaption>
+</figure>
+</div>
+
+<div class="softNote">
+<b>ไม่ต้องเป๊ะ 100%</b> เลือกใกล้เคียงไว้ก่อน แล้วให้ “เครื่องประดับ + ลิป” ช่วยตัดสินโทน
+</div>
+</section>
+
+<!-- RIGHT: Form -->
+<section class="card">
+<div class="cardHeader">
+<h2>กรอกข้อมูล</h2>
+<span class="chip glow">Auto Tips</span>
+</div>
+
+<div class="form">
+<div class="row">
+<label>ระดับสีผิว (Skin depth)</label>
+<select id="depth">
+<option value="">-- เลือก --</option>
+<option value="fair">Fair (ขาวมาก)</option>
+<option value="light">Light (ขาว)</option>
+<option value="lightMedium">Light-Medium (กลางอ่อน)</option>
+<option value="medium">Medium (ผิวกลาง)</option>
+<option value="tan">Tan (แทน)</option>
+<option value="deep">Deep (ผิวเข้ม)</option>
+</select>
+</div>
+
+<div class="row">
+<label>ใส่เครื่องประดับแล้วรอดกว่า</label>
+<select id="jewelry">
+<option value="">-- เลือก --</option>
+<option value="gold">ทอง (Gold)</option>
+<option value="silver">เงิน (Silver)</option>
+<option value="both">ได้ทั้งคู่</option>
+</select>
+</div>
+
+<div class="row">
+<label>สีผม</label>
+<select id="hair">
+<option value="">-- เลือก --</option>
+<option value="black">ดำ</option>
+<option value="darkBrown">น้ำตาลเข้ม</option>
+<option value="brown">น้ำตาล</option>
+<option value="lightBrown">น้ำตาลอ่อน/คาราเมล</option>
+<option value="blonde">บลอนด์/สว่าง</option>
+<option value="red">แดง/ออเบิร์น</option>
+</select>
+</div>
+
+<div class="row">
+<label>สีตา</label>
+<select id="eye">
+<option value="">-- เลือก --</option>
+<option value="darkBrown">น้ำตาลเข้ม</option>
+<option value="brown">น้ำตาล</option>
+<option value="hazel">เฮเซล/เขียวน้ำตาล</option>
+<option value="greenBlue">เขียว/ฟ้า</option>
+<option value="gray">เทา</option>
+</select>
+</div>
+
+<div class="row">
+<label>สีลิปที่ทาแล้วรอด</label>
+<select id="lip">
+<option value="">-- เลือก --</option>
+<option value="coolPink">ชมพูอมม่วง/ชมพูเย็น</option>
+<option value="warmPeach">พีช/คอรัล</option>
+<option value="nudeBeige">นู้ดเบจ</option>
+<option value="brick">อิฐ/ส้มอมน้ำตาล</option>
+<option value="redBlue">แดงติดชมพู (blue-red)</option>
+<option value="redOrange">แดงส้ม (orange-red)</option>
+</select>
+</div>
+
+<div class="actions">
+<button id="analyzeBtn" class="btn primary" type="button">วิเคราะห์</button>
+<button id="resetBtn" class="btn ghost" type="button">ล้างค่า</button>
+</div>
+</div>
+</section>
+
+<!-- RESULT -->
+<section class="card full">
+<div class="cardHeader">
+<h2>ผลวิเคราะห์</h2>
+<span class="chip">Undertone + Makeup</span>
+</div>
+
+<div id="result" class="resultBox">
+<div class="empty">
+<div class="spark">✦</div>
+<p class="muted">เลือกข้อมูลด้านบน แล้วกด “วิเคราะห์”</p>
+<p class="muted small">ต้องเลือกอย่างน้อย: ระดับสีผิว + เครื่องประดับ</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="wrap footGrid">
+<div class="footLeft">ทำใน VS Code • HTML/CSS/JavaScript</div>
+<div class="footRight">Tip: ใช้ Live Server เพื่อเปิดกล้องได้</div>
+</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
